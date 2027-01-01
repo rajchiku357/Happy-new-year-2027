@@ -7,7 +7,8 @@ window.createMusic = function (url) {
   const isMobile = /Android|iPhone|iPad|iPod|Mobile/i.test(navigator.userAgent) ||
     (navigator.maxTouchPoints > 1 && window.matchMedia?.('(pointer: coarse)').matches);
   const bytes = () => fetch(url).then(r => { if (!r.ok) throw new Error(r.status); return r.arrayBuffer(); });
-  let file = bytes(); file.catch(() => {});
+  let file = isMobile ? null : bytes();
+  if (file) file.catch(() => {});
   const state = { started: false, playing: false, muted: false, volume: .35, error: false, song: '', own: false };
   const listeners = new Set();
   const emit = patch => { Object.assign(state, patch); listeners.forEach(f => f({ ...state })); };
@@ -64,6 +65,7 @@ window.createMusic = function (url) {
       return;
     }
     emit({ started: true, playing: true, error: false });
+    if (!file) { file = bytes(); file.catch(() => {}); }
     if (!loading) {
       loading = file.then(async b => {
         const buffer = await ctx.decodeAudioData(b);
@@ -128,8 +130,9 @@ window.createMusic = function (url) {
         own.playsInline = true;
         own.onerror = () => {
           if (isMobile || nativeMode) {
+            const wasPlaying = state.playing;
             emit({ own: false, song: '', playing: false, error: true });
-            if (state.playing) playNative(getNativeAudio());
+            if (wasPlaying) playNative(getNativeAudio());
           } else {
             level(bed, 1, .5); emit({ own: false, song: '' });
           }
