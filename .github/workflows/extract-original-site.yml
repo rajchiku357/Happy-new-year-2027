@@ -1,0 +1,32 @@
+name: Restore original Seasons of 2027 website
+
+on:
+  push:
+    branches:
+      - main
+    paths:
+      - "Seasons of 2027.zip"
+      - ".github/workflows/extract-original-site.yml"
+
+permissions:
+  contents: write
+
+jobs:
+  extract:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Extract original website files
+        run: |
+          unzip -oq "Seasons of 2027.zip" -d .
+          git add -f index.html alias.js app.js cover.jpg music.js player.js season.js sky.js style.css welcome-to-2027.mp3
+          git rm -f .gitignore README.md vercel.json 2>/dev/null || true
+          git rm -rf assets 2>/dev/null || true
+      - name: Commit extracted website
+        run: |
+          if ! git diff --cached --quiet; then
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git commit -m "Restore original Seasons of 2027 website"
+            git push
+          fi
