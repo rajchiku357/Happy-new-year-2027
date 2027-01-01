@@ -1,51 +1,28 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#090a18">
-<title>Winter wishes · 2027</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;600;700&family=Playfair+Display:wght@500;600&display=swap" rel="stylesheet">
-<style>
-*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 80% 10%,#34204f,transparent 40%),linear-gradient(140deg,#090a18,#17152b 65%,#080914);color:#faf6ff;font:16px 'DM Sans',sans-serif}main{max-width:1000px;margin:auto;padding:30px 18px}.panel{margin:7vh auto;padding:clamp(25px,5vw,55px);max-width:780px;text-align:center;border:1px solid #e9cb8a55;border-radius:28px;background:#ffffff0b;box-shadow:0 25px 80px #0007}.eyebrow{color:#e9cb8a;letter-spacing:.22em;text-transform:uppercase;font-size:11px}h1,h2{font:500 clamp(34px,6vw,60px)/1.1 'Playfair Display',serif;margin:18px 0}.year{font:clamp(95px,18vw,170px)/1 'Playfair Display',serif;letter-spacing:-.08em;background:linear-gradient(120deg,#fff1c7,#d5ae69,#fff4d5,#9875ce);background-clip:text;color:transparent}p{color:#c7bfda;line-height:1.8}.field{width:min(420px,100%);padding:15px;border-radius:12px;background:#070813;color:white;border:1px solid #ffffff40;text-align:center;font:inherit;margin:12px 0}.btn{border:1px solid #e9cb8a66;border-radius:50px;background:#ffffff0d;color:#fff;padding:12px 18px;margin:5px;cursor:pointer;font:inherit}.go{background:linear-gradient(110deg,#f4dda9,#c7a6ff);color:#18111f;font-weight:700;border:0}.hidden{display:none!important}.hero{display:grid;grid-template-columns:1fr .8fr;gap:35px;align-items:center;text-align:left}.hero h2{font-size:clamp(45px,7vw,80px)}.heroimg{width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:48% 48% 18px 18px;border:1px solid #e9cb8a77;box-shadow:0 20px 60px #0008}.wish{font:clamp(19px,2.5vw,25px)/1.7 'Playfair Display',serif;min-height:85px}.gallery{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.gallery img{width:100%;aspect-ratio:3/4;object-fit:cover;border-radius:13px;cursor:pointer;border:2px solid transparent}.gallery img:hover,.gallery img.active{border-color:#e9cb8a}.gift{font-size:70px;cursor:pointer;margin:18px}.songpick{display:block;max-width:420px;margin:14px auto;padding:13px;border:1px dashed #e9cb8a77;border-radius:13px;color:#c7bfda;font-size:13px}.songpick input{display:block;width:100%;margin-top:9px}.music{margin-top:15px}footer{text-align:center;color:#8f86a7;font-size:12px;padding:35px}@media(max-width:700px){.hero{grid-template-columns:1fr;text-align:center}.heroimg{max-width:330px;margin:auto}.gallery{grid-template-columns:repeat(2,1fr)}}
-</style></head>
-<body><main>
-<section class="panel" id="intro">
-<div class="eyebrow">Winter wishes · 2027</div>
-<h1>Every beautiful story begins with a name.</h1>
-<p>Tonight, something special is waiting for you.</p>
-<label for="name">Your name</label><br>
-<input class="field" id="name" maxlength="30" placeholder="Enter your name">
-<label class="songpick">Add your own song for the wishes (optional)<input type="file" id="song" accept="audio/*"></label>
-<p id="songStatus"></p>
-<button class="btn go" id="start">Open your 2027 wish ✨</button><p id="err"></p>
-</section>
-<div id="site" class="hidden">
-<section class="panel hero"><div><div class="eyebrow">A new chapter begins</div><h2 id="hello">Hello!</h2><div class="year">2027</div><p>May this year bring you closer to the life you dream about. May your days be filled with courage, wonder, laughter and love.</p><button class="btn go" onclick="document.querySelector('#wishes').scrollIntoView({behavior:'smooth'})">Discover your wish ↓</button></div><img class="heroimg" id="hero" src="assets/portrait-main.webp" alt="Personal portrait"></section>
-<section class="panel" id="wishes"><div class="eyebrow">A wish picked for your next chapter</div><h2>May 2027 be kind to you.</h2><div id="moods"><button class="btn" data-m="dreams">Dreams</button><button class="btn" data-m="courage">Courage</button><button class="btn" data-m="love">Love</button><button class="btn" data-m="success">Success</button><button class="btn" data-m="peace">Peace</button></div><div class="wish" id="wish"></div><button class="btn" id="next">Another wish</button><button class="btn" id="copy">Copy wish</button></section>
-<section class="panel"><div class="eyebrow">A little surprise for you</div><h2>Something is waiting.</h2><div class="gift" id="gift">🎁</div><p id="note" class="hidden wish"></p><p>Tap the gift to open your note.</p></section>
-<section class="panel"><div class="eyebrow">A few favourite moments</div><h2>Little portraits, big memories.</h2><p>Choose a photo to make it your main portrait.</p><div class="gallery" id="gallery">
-<img class="active" src="assets/portrait-main.webp" alt="Portrait"><img src="assets/portrait-bridge.webp" alt="Bridge portrait"><img src="assets/portrait-london.webp" alt="London portrait"><img src="assets/portrait-window.webp" alt="Window portrait"><img src="assets/portrait-turtleneck.webp" alt="Turtleneck portrait"><img src="assets/portrait-mask.webp" alt="Crimson portrait"><img src="assets/portrait-neon.webp" alt="Neon portrait"></div></section>
-<section class="panel"><div class="eyebrow">Send the feeling forward</div><h2>Share a little magic.</h2><p>Send your personalised greeting to someone special.</p><button class="btn go" id="wa">Share on WhatsApp ↗</button><button class="btn" id="link">Copy page link</button><p id="status"></p><div class="music"><p>Your selected song</p><audio id="audio" controls></audio></div></section>
-<footer>Made with warmth, wonder & a little midnight magic. ✨</footer>
-</div></main>
-<script>
-const $=s=>document.querySelector(s);let name='friend',mood='dreams',index=0,audioUrl;
-const wishes={
-dreams:['May the dreams you whisper to the stars find their way into your hands. May 2027 surprise you with doors you once thought were closed.','May every little idea you nurture grow into something extraordinary. Keep dreaming boldly; your next chapter is waiting.'],
-courage:['May you find the courage to begin again, the strength to keep going and the confidence to become everything you imagine.','When the road feels uncertain, may your heart stay brave. Let 2027 be the year you take that first step.'],
-love:['May your days be wrapped in genuine love, your heart understood without explanation, and your life filled with people who feel like home.','May love find you in grand gestures and in the smallest moments: a kind word, a warm embrace, a reason to smile.'],
-success:['May your hard work meet the right opportunity, your efforts turn into achievements, and your success feel as meaningful as the journey.','Here’s to bold goals, focused days and milestones worth celebrating. May 2027 move you closer to the life you are building.'],
-peace:['May 2027 bring quiet to your worries, clarity to your choices and a gentle kind of happiness that stays.','May you have room to breathe, time to heal, and countless ordinary days that feel beautifully enough.']};
-function showWish(){$('#wish').textContent=wishes[mood][index++%2]+' — '+name;}
-$('#start').onclick=()=>{name=$('#name').value.trim();if(!name){$('#err').textContent='Please enter your name first.';return}$('#intro').classList.add('hidden');$('#site').classList.remove('hidden');$('#hello').textContent='Hello, '+name+'.';showWish();window.scrollTo(0,0)};
-$('#name').onkeydown=e=>{if(e.key==='Enter')$('#start').click()};
-document.querySelectorAll('[data-m]').forEach(b=>b.onclick=()=>{mood=b.dataset.m;index=0;document.querySelectorAll('[data-m]').forEach(x=>x.classList.toggle('go',x===b));showWish()});
-$('#next').onclick=showWish;
-$('#copy').onclick=async()=>{try{await navigator.clipboard.writeText($('#wish').textContent);$('#status').textContent='Wish copied ✓'}catch(e){$('#status').textContent='Select and copy the wish text.'}};
-$('#gift').onclick=()=>{$('#note').textContent=name+', never forget: your story is still unfolding, and some of its brightest pages are yet to be written. Keep shining. ✨';$('#note').classList.remove('hidden')};
-document.querySelectorAll('#gallery img').forEach(im=>im.onclick=()=>{$('#hero').src=im.src;document.querySelectorAll('#gallery img').forEach(x=>x.classList.toggle('active',x===im))});
-$('#wa').onclick=()=>window.open('https://wa.me/?text='+encodeURIComponent(name+', a little New Year magic for you! Happy New Year 2027! '+location.href),'_blank');
-$('#link').onclick=async()=>{try{await navigator.clipboard.writeText(location.href);$('#status').textContent='Page link copied ✓'}catch(e){$('#status').textContent='Copy the address from your browser.'}};
-$('#song').onchange=e=>{const f=e.target.files?.[0];if(!f)return;if(audioUrl)URL.revokeObjectURL(audioUrl);audioUrl=URL.createObjectURL(f);$('#audio').src=audioUrl;$('#songStatus').textContent=f.name+' is ready. Press play in the music player after opening your wish.'};
-</script></body></html>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Seasons of 2027</title>
+<meta name="claude:search" content="Seasons of 2027 is a personalised New Year greeting with winter, spring, summer and autumn themes. Visitors enter their name, see it in a heart, read a letter and open a 3D gift, with fireworks and the song Welcome to 2027.">
+<meta name="theme-color" content="#080B18">
+<link rel="preconnect" href="https://cdn.jsdelivr.net">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,500;0,600;1,400&family=Manrope:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="style.css" rel="stylesheet">
+</head>
+<body>
+<div id="root"><p class="boot">Preparing your surprise…</p></div>
+<script src="https://cdn.jsdelivr.net/npm/react@18.3.1/umd/react.production.min.js" defer></script>
+<script src="https://cdn.jsdelivr.net/npm/react-dom@18.3.1/umd/react-dom.production.min.js" defer></script>
+<script src="https://cdn.jsdelivr.net/npm/framer-motion@11.11.17/dist/framer-motion.js" defer></script>
+<script src="alias.js" defer></script>
+<script src="https://cdn.jsdelivr.net/npm/lucide-react@0.460.0/dist/umd/lucide-react.min.js" defer></script>
+<script src="https://cdn.jsdelivr.net/npm/htm@3.1.1/dist/htm.umd.js" defer></script>
+<script src="sky.js" defer></script>
+<script src="music.js" defer></script>
+<script src="player.js" defer></script>
+<script src="season.js" defer></script>
+<script src="app.js" defer></script>
+</body>
+</html>
